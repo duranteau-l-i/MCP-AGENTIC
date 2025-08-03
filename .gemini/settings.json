@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "mcp-server": {
+      "httpUrl": "http://localhost:3010/mcp"
+    }
+  }
+}

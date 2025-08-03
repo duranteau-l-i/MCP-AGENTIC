@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json.schemastore.org/nest-cli",
+  "collection": "@nestjs/schematics",
+  "sourceRoot": "apps/mcp-server/src",
+  "compilerOptions": {
+    "deleteOutDir": true,
+    "webpack": true,
+    "tsConfigPath": "apps/mcp-server/tsconfig.app.json"
+  },
+  "monorepo": true,
+  "root": "apps/mcp-server",
+  "projects": {
+    "mcp-client": {
+      "type": "application",
+      "root": "apps/mcp-client",
+      "entryFile": "main",
+      "sourceRoot": "apps/mcp-client/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/mcp-client/tsconfig.app.json"
+      }
+    },
+    "mcp-server": {
+      "type": "application",
+      "root": "apps/mcp-server",
+      "entryFile": "main",
+      "sourceRoot": "apps/mcp-server/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/mcp-server/tsconfig.app.json"
+      }
+    }
+  }
+}
