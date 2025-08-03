@@ -1,7 +1,7 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { INestApplication } from '@nestjs/common';
 import * as request from 'supertest';
-import { McpClientModule } from './../src/mcp-client.module';
+import { McpClientModule } from '../src/app.module';
 
 describe('McpClientController (e2e)', () => {
   let app: INestApplication;
