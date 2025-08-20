@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
 import { Controller, Get, OnModuleInit, Query, Req, Res } from '@nestjs/common';
 import { Request, Response } from 'express';
-import { McpClientService } from './mcp-client.service';
+import { McpClientService } from './mcp-client-llm.service';
 import { ApiQuery } from '@nestjs/swagger';
 
 @Controller('mcp-client-llm')

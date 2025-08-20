@@ -1,5 +1,5 @@
 import { Test, TestingModule } from '@nestjs/testing';
-import { McpClientService } from './mcp-client.service';
+import { McpClientService } from './mcp-client-llm.service';
 
 describe('McpClientService', () => {
   let service: McpClientService;

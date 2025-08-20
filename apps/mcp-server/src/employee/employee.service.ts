@@ -6,6 +6,14 @@ import { employees } from './content/employee';
 
 @Injectable()
 export class EmployeeService {
+  @Tool({
+    name: 'tool_employee_list',
+    description: 'Provide information about employees of the organization',
+  })
+  employeeList() {
+    return JSON.stringify(employees, null, 2);
+  }
+
   @Resource({
     name: 'resource_employee_list',
     description: 'A list of employees in the organization',
@@ -22,14 +30,6 @@ export class EmployeeService {
         },
       ],
     };
-  }
-
-  @Tool({
-    name: 'tool_employee_list',
-    description: 'Provide information about employees of the organization',
-  })
-  employeeList() {
-    return JSON.stringify(employees, null, 2);
   }
 
   @Prompt({

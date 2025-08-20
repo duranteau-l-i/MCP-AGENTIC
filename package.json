@@ -25,6 +25,9 @@
     "test:e2e": "jest --config ./apps/mcp-server/test/jest-e2e.json"
   },
   "dependencies": {
+    "@langchain/langgraph": "^0.4.6",
+    "@langchain/mcp-adapters": "^0.6.0",
+    "@langchain/ollama": "^0.2.3",
     "@modelcontextprotocol/sdk": "^1.17.1",
     "@nestjs/common": "^11.0.1",
     "@nestjs/config": "^4.0.2",
