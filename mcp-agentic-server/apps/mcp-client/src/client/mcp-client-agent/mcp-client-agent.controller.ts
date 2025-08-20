@@ -1,5 +1,14 @@
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
-import { Controller, Get, OnModuleInit, Query, Req, Res } from '@nestjs/common';
+import { randomUUID } from 'crypto';
+import {
+  Controller,
+  Get,
+  OnModuleInit,
+  Post,
+  Query,
+  Req,
+  Res,
+} from '@nestjs/common';
 import { Request, Response } from 'express';
 import { ApiQuery } from '@nestjs/swagger';
 
@@ -7,6 +16,8 @@ import { McpClientAgentService } from './mcp-client-agent.service';
 
 @Controller('mcp-client-agent')
 export class McpClientAgentController implements OnModuleInit {
+  private threadId: string = '1';
+
   constructor(private readonly mcpClientAgentService: McpClientAgentService) {}
 
   async onModuleInit(): Promise<void> {
@@ -74,12 +85,21 @@ export class McpClientAgentController implements OnModuleInit {
     configurable?: Record<string, any>,
   ) {
     const config = {
-      configurable: { thread_id: '1', ...configurable },
+      configurable: { thread_id: this.threadId, ...configurable },
     };
 
     return await this.mcpClientAgentService.agent.stream(messages, {
       ...config,
       streamMode: 'messages',
     });
+  }
+
+  @Post('/resetThread')
+  resetThread() {
+    this.threadId = randomUUID().toString();
+
+    console.log('Thread ID reset to:', this.threadId);
+
+    return { threadId: this.threadId };
   }
 }

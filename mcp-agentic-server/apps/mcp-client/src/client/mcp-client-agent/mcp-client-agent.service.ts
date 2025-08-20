@@ -42,7 +42,7 @@ export class McpClientAgentService implements OnModuleInit {
           args: [
             '-y',
             '@modelcontextprotocol/server-filesystem',
-            '/Users/ludovicduranteau/Documents/personal/playground/mcp-agentic-server/apps/mcp-client/src/data',
+            '/Users/ludovicduranteau/Documents/personal/playground/mcp-agentic/mcp-agentic-server/apps/mcp-client/src/data',
           ],
         },
       },
