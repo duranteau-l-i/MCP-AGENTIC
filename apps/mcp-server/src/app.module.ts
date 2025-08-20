@@ -7,7 +7,7 @@ import * as z from 'zod';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 
-import { EmployeeModule } from './resources/employee/employee.module';
+import { EmployeeModule } from './employee/employee.module';
 
 @Module({
   imports: [
@@ -26,25 +26,10 @@ import { EmployeeModule } from './resources/employee/employee.module';
     McpModule.forRoot({
       name: 'my-mcp-server',
       version: '1.0.0',
-      // transport: [
-      // McpTransportType.SSE,
-      // McpTransportType.STREAMABLE_HTTP,
-      // McpTransportType.STDIO,
-      // ],
-      // sseEndpoint: 'sse',
-      // messagesEndpoint: 'messages',
+
+      sseEndpoint: 'sse',
+      messagesEndpoint: 'messages',
       mcpEndpoint: 'mcp',
-      // guards: [],
-      // decorators: [],
-      // streamableHttp: {
-      //   enableJsonResponse: false,
-      //   sessionIdGenerator: () => randomUUID(),
-      //   statelessMode: false,
-      // },
-      // sse: {
-      //   pingEnabled: true,
-      //   pingIntervalMs: 30000,
-      // },
     }),
     EmployeeModule,
   ],

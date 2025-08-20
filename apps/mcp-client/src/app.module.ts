@@ -5,8 +5,7 @@ import * as z from 'zod';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { McpClientModule } from './client/mcp-client/mcp-client.module';
-import { AiService } from './ai/ai/ai.service';
-import { AiModule } from './ai/ai/ai.module';
+import { OllamaModule } from './llm/ollama/ollama.module';
 import { ConfigModule } from '@nestjs/config';
 import { McpClientController } from './client/mcp-client/mcp-client.controller';
 
@@ -25,9 +24,9 @@ import { McpClientController } from './client/mcp-client/mcp-client.controller';
       },
     }),
     McpClientModule,
-    AiModule,
+    OllamaModule,
   ],
   controllers: [AppController, McpClientController],
-  providers: [AppService, AiService],
+  providers: [AppService],
 })
 export class AppModule {}

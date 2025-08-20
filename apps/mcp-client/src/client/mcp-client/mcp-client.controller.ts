@@ -1,19 +1,20 @@
-import { Controller, Get, Query, Req, Res } from '@nestjs/common';
+/* eslint-disable @typescript-eslint/no-unsafe-member-access */
+import { Controller, Get, OnModuleInit, Query, Req, Res } from '@nestjs/common';
 import { Request, Response } from 'express';
 import { McpClientService } from './mcp-client.service';
-import { AiService } from '../../ai/ai/ai.service';
 import { ApiQuery } from '@nestjs/swagger';
 
-@Controller('mcp-client')
-export class McpClientController {
-  constructor(
-    private readonly mcpClientService: McpClientService,
-    private readonly aiService: AiService,
-  ) {}
+@Controller('mcp-client-llm')
+export class McpClientController implements OnModuleInit {
+  constructor(private readonly mcpClientService: McpClientService) {}
+
+  async onModuleInit() {
+    await this.mcpClientService.onModuleInit();
+  }
 
   @ApiQuery({ name: 'message' })
   @Get('/chat')
-  async getHello(
+  async getChat(
     @Req() req: Request,
     @Res() res: Response,
     @Query('message') message: string,
@@ -22,6 +23,13 @@ export class McpClientController {
       return res.status(400).json({ error: 'Missing required parameters' });
     }
 
+    const messages = [
+      {
+        role: 'user',
+        content: message,
+      },
+    ];
+
     try {
       res.writeHead(200, {
         'Content-Type': 'text/event-stream',
@@ -29,15 +37,58 @@ export class McpClientController {
         Connection: 'keep-alive',
       });
 
-      // const resources = await this.mcpClientService.listResources();
-      // this.aiService.setTools(resources);
-      const chatResponse = await this.aiService.chatStream({
-        role: 'user',
-        content: message,
-      });
+      const chatResponse = await this.mcpClientService.llm.chatStream([
+        {
+          role: 'user',
+          content: message,
+        },
+      ]);
 
       for await (const chunk of chatResponse) {
-        res.write(chunk.message.content);
+        // Add the model's response to the conversation history
+        messages.push({
+          role: chunk.message.role,
+          content: chunk.message.content,
+        });
+
+        // Check if the model decided to use the provided function
+        if (
+          !chunk.message.tool_calls ||
+          chunk.message.tool_calls.length === 0
+        ) {
+          console.log("The model didn't use the function.");
+
+          res.write(chunk.message.content);
+          continue;
+        }
+
+        // Process function calls made by the model
+        if (chunk.message.tool_calls) {
+          console.log(
+            'Model called the function with arguments:',
+            chunk.message.tool_calls,
+          );
+
+          for (const tool of chunk.message.tool_calls) {
+            const functionResponse = await this.mcpClientService.callTool({
+              name: tool.function.name,
+              arguments: tool.function.arguments,
+            });
+            // Add function response to the conversation
+            messages.push({
+              role: 'tool',
+              content: (functionResponse?.content as any[])[0].text as string,
+            });
+          }
+        }
+
+        // Second API call: Get final response from the model
+        const finalResponse =
+          await this.mcpClientService.llm.chatStream(messages);
+
+        for await (const chunk of finalResponse) {
+          res.write(chunk.message.content);
+        }
       }
 
       res.end();
