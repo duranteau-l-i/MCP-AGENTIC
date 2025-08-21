@@ -45,6 +45,11 @@ export class McpClientAgentService implements OnModuleInit {
             '/Users/ludovicduranteau/Documents/personal/playground/mcp-agentic/mcp-agentic-server/apps/mcp-client/src/data',
           ],
         },
+
+        playwright: {
+          command: 'npx',
+          args: ['@playwright/mcp@latest'],
+        },
       },
     });
   }

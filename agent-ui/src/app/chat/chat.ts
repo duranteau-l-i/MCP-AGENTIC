@@ -42,7 +42,7 @@ export class Chat {
           if (evt.type === HttpEventType.DownloadProgress) {
             this.response = (evt as HttpDownloadProgressEvent).partialText || '';
 
-            this.response = this.response.replace(/[<>]/g, '\n');
+            this.response = this.response.replace(/[<>\/]/g, '\n');
 
             this.cdr.detectChanges();
           }

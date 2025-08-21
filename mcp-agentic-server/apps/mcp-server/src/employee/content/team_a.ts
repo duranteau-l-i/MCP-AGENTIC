@@ -15,7 +15,7 @@ export const teamA = {
     },
     {
       name: 'Alice Johnson',
-      email: 'alice.johnson ',
+      email: 'alice.johnson@test.com',
       role: 'UX Designer',
     },
     {
